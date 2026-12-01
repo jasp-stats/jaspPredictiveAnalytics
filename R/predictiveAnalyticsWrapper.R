@@ -23,6 +23,8 @@
 #' @param dependent, Time series variable to be predicted. (needed)
 #' @param time, Time variable that each corresponds to the time stamp of each observation. Can be in the following formats: ['YYYY-MM-DD', 'YYYY/MM/DD', 'YYYY-MM-DD HH:MM:SS', 'YYYY/MM/DD HH:MM:SS'] (needed)
 #' @param trainingIndicator, Logical variable (only 0 or 1) indicating which cases should be used for training and verifying the models (= 1) and which cases should be predicted (= 0). This variable is necessary for making predictions when covariates and factors are supplied
+#' @param ... options that are not an argument of this function: the options of an older version of the
+#'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 predictiveAnalytics <- function(
           data = NULL,
           version = "1",
@@ -105,9 +107,15 @@ predictiveAnalytics <- function(
           trimmedMeanPercent = 0,
           xAxisLimit = "allData",
           zoomPeriodEnd = 0,
-          zoomPeriodStart = 0) {
+          zoomPeriodStart = 0,
+          ...) {
 
-   options <- mget(names(formals(sys.function())), envir = environment(), inherits = FALSE)
+   options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)
+   options <- c(options, list(...))
+   if (!all(nzchar(names(options))) || anyDuplicated(names(options)))
+      stop("The extra options given to predictiveAnalytics must be named, each name once.")
+   if (...length() > 0L && missing(version))
+      stop("predictiveAnalytics has no option ", paste(names(list(...)), collapse = ", "), ". Options of an older version need the `version` they were written for.")
    options[["data"]] <- NULL
    options[["version"]] <- NULL
 

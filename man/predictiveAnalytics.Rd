@@ -86,7 +86,8 @@ predictiveAnalytics(
   trimmedMeanPercent = 0,
   xAxisLimit = "allData",
   zoomPeriodEnd = 0,
-  zoomPeriodStart = 0
+  zoomPeriodStart = 0,
+  ...
 )
 }
 \arguments{
@@ -97,6 +98,9 @@ predictiveAnalytics(
 \item{time, }{Time variable that each corresponds to the time stamp of each observation. Can be in the following formats: ['YYYY-MM-DD', 'YYYY/MM/DD', 'YYYY-MM-DD HH:MM:SS', 'YYYY/MM/DD HH:MM:SS'] (needed)}
 
 \item{trainingIndicator, }{Logical variable (only 0 or 1) indicating which cases should be used for training and verifying the models (= 1) and which cases should be predicted (= 0). This variable is necessary for making predictions when covariates and factors are supplied}
+
+\item{...}{options that are not an argument of this function: the options of an older version of the
+analysis, to be used together with `version`. They are upgraded to the options of this version.}
 }
 \description{
 Predictive Analytics
