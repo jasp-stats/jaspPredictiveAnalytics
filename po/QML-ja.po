@@ -173,7 +173,7 @@ msgstr "誤差の境界の決め方"
 
 msgctxt "predictiveAnalytics|"
 msgid "σ threshold"
-msgstr "σ しきい値"
+msgstr "σ 閾値"
 
 msgctxt "predictiveAnalytics|"
 msgid "Trimmed mean"
