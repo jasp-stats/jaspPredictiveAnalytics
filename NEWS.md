@@ -16,6 +16,9 @@
 
 # jaspPredictiveAnalytics (development version)
 
+## Fixed
+* Make remaining form labels and the analysis title translatable.
+
 
 
 ---
