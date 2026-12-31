@@ -130,15 +130,15 @@ multiVarControl <- function(jaspResults, dataset, options) {
   if(!is.null(jaspResults[["mVarContMainContainer"]][["overallSummaryTable"]])) return()
 
 
-  overallSummaryTable <- createJaspTable(title = "Control Summary Table",position = 1)
+  overallSummaryTable <- createJaspTable(title = gettext("Control Summary Table"),position = 1)
 
   overallSummaryTable$dependOn(c("variables","overallControlSummaryTable","transposeOverallTable","orderTableByOutBound"))
 
-  overallSummaryTable$addColumnInfo(name = "variable", title = "Variable", type= "string")
-  overallSummaryTable$addColumnInfo(name = "nData", title = "Valid", type = "integer")
-  overallSummaryTable$addColumnInfo(name = "missing", title = "Missing", type = "integer")
-  overallSummaryTable$addColumnInfo(name = "outBoundNum", title = "Out-of-bound - Number", type = "integer")
-  overallSummaryTable$addColumnInfo(name = "outBoundPerc", title = "Out-of-bound - Proportion", type = "number", format = "dp:3")
+  overallSummaryTable$addColumnInfo(name = "variable", title = gettext("Variable"), type= "string")
+  overallSummaryTable$addColumnInfo(name = "nData", title = gettext("Valid"), type = "integer")
+  overallSummaryTable$addColumnInfo(name = "missing", title = gettext("Missing"), type = "integer")
+  overallSummaryTable$addColumnInfo(name = "outBoundNum", title = gettext("Out-of-bound - Number"), type = "integer")
+  overallSummaryTable$addColumnInfo(name = "outBoundPerc", title = gettext("Out-of-bound - Proportion"), type = "number", format = "dp:3")
 
   if(options$transposeOverallTable)
     overallSummaryTable$transpose  <- T
@@ -162,7 +162,7 @@ multiVarControl <- function(jaspResults, dataset, options) {
 
 
   dataResAll <- data.frame(
-    variable = "All",
+    variable = gettext("All"),
     nData = sum(!is.na(dataCoded),na.rm = T),
     missing = sum(is.na(dataCoded),na.rm = T),
     outBoundNum = sum(dataCoded,na.rm = T),
@@ -209,7 +209,7 @@ multiVarControl <- function(jaspResults, dataset, options) {
 .mVarContSummaryPlot <- function(jaspResults,ready,dataset,options){
   if(!is.null(jaspResults[["mVarContMainContainer"]][["overallSummaryPlotContainer"]]) || !ready) return()
 
-  overallSummaryPlotContainer <- createJaspContainer(title = "Control Plots",position = 2)
+  overallSummaryPlotContainer <- createJaspContainer(title = gettext("Control Plots"),position = 2)
 
   overallSummaryPlotContainer$dependOn(c("outBoundOverallPlotCheck",
                                          "outBoundOverallPlotMetricChoice",
@@ -231,7 +231,7 @@ multiVarControl <- function(jaspResults, dataset, options) {
 
 .mVarContSummaryPlotFill <- function(overallSummaryPlotContainer,dataset,options){
 
-  overallPlot <- createJaspPlot("Overall Control Plot", height = 480, width = 720,position = 2)
+  overallPlot <- createJaspPlot(gettext("Overall Control Plot"), height = 480, width = 720,position = 2)
 
 
   dataCoded <- .computeBoundsHelper(dataset,options)
@@ -239,10 +239,10 @@ multiVarControl <- function(jaspResults, dataset, options) {
   dataCoded$all <- rowSums(dataCoded,na.rm = T)
   if(options$outBoundOverallPlotMetricChoice == "proportion"){
     dataCoded$all <- dataCoded$all/length(options$variables)
-    yTitle <- "Out-of-bound Percent"
+    yTitle <- gettext("Out-of-bound Percent")
     yLim <- c(0,1)
   } else {
-    yTitle <- "Out-of-bound Number"
+    yTitle <- gettext("Out-of-bound Number")
     yLim <- c(0,length(options$variables))
   }
   dataCoded$time <- dataset$time
@@ -254,9 +254,9 @@ multiVarControl <- function(jaspResults, dataset, options) {
   p <- ggplot2::ggplot(data = dataCoded, ggplot2::aes(y = all,x = time)) + #ggplot2::geom_point() +
     jaspGraphs::themeJaspRaw() + jaspGraphs::geom_rangeframe() +
     ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid) +
-    ggplot2::scale_x_continuous("Time",breaks = xBreaks,limits = c(min(dataCoded$time),max(dataCoded$time))) +
+    ggplot2::scale_x_continuous(gettext("Time"),breaks = xBreaks,limits = c(min(dataCoded$time),max(dataCoded$time))) +
     ggplot2::ylab(yTitle) +
-    ggplot2::scale_y_continuous("Errors",breaks = yBreaks,limits = yLim) +
+    ggplot2::scale_y_continuous(gettext("Errors"),breaks = yBreaks,limits = yLim) +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1))
 
   if(options$outBoundOverallPlotLineType %in% c("line","both"))
@@ -318,7 +318,7 @@ multiVarControl <- function(jaspResults, dataset, options) {
                 u=dataAggregated$u,
                 distribution = "binomial")
 
-  startProgressbar(1,label = "Running binomial state space model")
+  startProgressbar(1,label = gettext("Running binomial state space model"))
   sample <- bssm::run_mcmc(mod, iter = options$multiBinomDraws,mcmc_type = "approx")
 
 
@@ -386,8 +386,11 @@ multiVarControl <- function(jaspResults, dataset, options) {
 
 .mVarContMultiBinomialPlot <- function(jaspResults,options,ready){
   if(!ready || !options$multiBinaryCheckPlot)  return()
-  titleSub <- ifelse(options$multiBinWindow > 1,paste(" - summary window:",options$multiBinWindow),"")
-  multiBinomialPlot <- createJaspPlot(title =paste0("Estimated Multivariate Proportion",titleSub), height = 480, width = 720,
+  plotTitle <- if (options$multiBinWindow > 1)
+    gettextf("Estimated Multivariate Proportion - summary window: %s", options$multiBinWindow)
+  else
+    gettext("Estimated Multivariate Proportion")
+  multiBinomialPlot <- createJaspPlot(title = plotTitle, height = 480, width = 720,
                                         dependencies = c("predictionTimePlot"),position = 4)
 
 
@@ -402,13 +405,13 @@ multiVarControl <- function(jaspResults, dataset, options) {
     text = ifelse(any(limitReached) & options$estimatedLimit > 0,
                   gettextf('
                            <p style="color:tomato;"><b>This is a warning!</b></p>
-                           Error proportion limit of %1$.2f is crossed for the first time at data point %2$i in the estimation period. At this point on average %3$.2f data points are estimates to be out of control with an lower limit of %4$.2f and an upper limit of %5$.2f </p>
+                           <p>Error proportion limit of %1$.2f is crossed for the first time at data point %2$i in the estimation period. At this point on average %3$.2f data points are estimates to be out of control with an lower limit of %4$.2f and an upper limit of %5$.2f </p>
                            ',options$estimatedLimit,
                            binomialSummary$time[which(limitReached)[1]],
                            binomialSummary$number[which(limitReached)[1]],
                            binomialSummary$lowerNumber[which(limitReached)[1]],
                            binomialSummary$higherNumber[which(limitReached)[1]]),
-                  gettextf('<p ">No warning. The limit of %1$.2f is not crossed during the estimation period.</p>',options$estimatedLimit)
+                  gettextf('<p>No warning. The limit of %1$.2f is not crossed during the estimation period.</p>',options$estimatedLimit)
     ),position = 3
   )
 
@@ -422,9 +425,9 @@ multiVarControl <- function(jaspResults, dataset, options) {
                 fill = "blue", alpha = 0.25) +
     jaspGraphs::themeJaspRaw() + jaspGraphs::geom_rangeframe() +
     ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid) +
-    ggplot2::scale_x_continuous("Time",breaks = xBreaks,limits = c(min(binomialSummary$time),max(binomialSummary$time))) +
+    ggplot2::scale_x_continuous(gettext("Time"),breaks = xBreaks,limits = c(min(binomialSummary$time),max(binomialSummary$time))) +
     #ggplot2::ylab(yTitle) +
-    ggplot2::scale_y_continuous("Proportion",breaks = yBreaks,limits = c(0,1)) +
+    ggplot2::scale_y_continuous(gettext("Proportion"),breaks = yBreaks,limits = c(0,1)) +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1))
 
   if(options$estimatedLimit > 0)
@@ -441,7 +444,7 @@ multiVarControl <- function(jaspResults, dataset, options) {
   if( !ready || !options$predictionTimePlot || !is.null(jaspResults[["mVarContMainContainer"]][["multiBinomialPredictionPlot"]])) return()
 
 
-  predictionPlot <- createJaspPlot(title ="Predicted Proportion", height = 480, width = 720,position = 6)
+  predictionPlot <- createJaspPlot(title =gettext("Predicted Proportion"), height = 480, width = 720,position = 6)
   predictionPlot$dependOn(.multiVarPredictionDependencies())
   binomialSummary <- jaspResults[["binomialResults"]]$object$binomialSummary
   futureSummary <- jaspResults[["binomialPredictions"]]$object$futureSummary
@@ -457,13 +460,13 @@ multiVarControl <- function(jaspResults, dataset, options) {
     text = ifelse(any(predLimitReached) & options$predictionLimit > 0,
                   gettextf('
                            <p style="color:tomato;"><b>This is a warning!</b></p>
-                           Error proportion limit of %1$.2f is crossed for the first time in %2$i data points in the prediction period. At this point on average %3$.2f data points will be out of control with an lower limit of %4$.2f and an upper limit of %5$.2f </p>
+                           <p>Error proportion limit of %1$.2f is crossed for the first time in %2$i data points in the prediction period. At this point on average %3$.2f data points will be out of control with an lower limit of %4$.2f and an upper limit of %5$.2f </p>
                            ',options$predictionLimit,
                            which(predLimitReached)[1],
                            futureSummary$number[which(predLimitReached)[1]],
                            futureSummary$lowerNumber[which(predLimitReached)[1]],
                            futureSummary$higherNumber[which(predLimitReached)[1]]),
-                  gettextf('<p ">No warning. The limit of %1$.2f is not crossed during the prediction period.</p>',options$predictionLimit)
+                  gettextf('<p>No warning. The limit of %1$.2f is not crossed during the prediction period.</p>',options$predictionLimit)
                   ),position = 5
     )
 
@@ -475,9 +478,9 @@ multiVarControl <- function(jaspResults, dataset, options) {
                          fill = "blue", alpha = 0.25) +
     jaspGraphs::themeJaspRaw() + jaspGraphs::geom_rangeframe() +
     ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid) +
-    ggplot2::scale_x_continuous("Time",breaks = xBreaks,limits = c(min(combinedSummary$time),max(combinedSummary$time))) +
+    ggplot2::scale_x_continuous(gettext("Time"),breaks = xBreaks,limits = c(min(combinedSummary$time),max(combinedSummary$time))) +
     #ggplot2::ylab(yTitle) +
-    ggplot2::scale_y_continuous("Proportion",breaks = yBreaks,limits = c(0,1)) +
+    ggplot2::scale_y_continuous(gettext("Proportion"),breaks = yBreaks,limits = c(0,1)) +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1)) +
     ggplot2::geom_vline(xintercept = nrow(binomialSummary),linetype = "dashed")
 
@@ -495,23 +498,23 @@ multiVarControl <- function(jaspResults, dataset, options) {
 .mVarContMultiBinomialPredictionTables <- function(jaspResults,options,ready){
   if(!ready || !options$predictionTimeTable || !is.null(jaspResults[["mVarContMainContainer"]][["predictionTable"]])) return()
 
-  predictionTable <- createJaspTable(title = "PredictionTable",
+  predictionTable <- createJaspTable(title = gettext("PredictionTable"),
                                      dependencies = c(.multiVarModelDependencies(),
                                                       .multiVarPredictionDependencies()),position = 7)
   predictionTable$dependOn(c("predictionTableNumber","binTable"))
 
-  if(options$binTable > 1) predictionTable$addColumnInfo(name = "bins", title = "Bin", type= "string")
-  if(options$binTable == 1) predictionTable$addColumnInfo(name = "time", title = "Time bin", type = "integer")
-  predictionTable$addColumnInfo(name = "proportion", title = "Proportion", type = "integer", format = "dp:3")
+  if(options$binTable > 1) predictionTable$addColumnInfo(name = "bins", title = gettext("Bin"), type= "string")
+  if(options$binTable == 1) predictionTable$addColumnInfo(name = "time", title = gettext("Time bin"), type = "integer")
+  predictionTable$addColumnInfo(name = "proportion", title = gettext("Proportion"), type = "integer", format = "dp:3")
 
-  predictionTable$addColumnInfo(name = "lower", title = "Lower", type = "number",overtitle = "Proportion Prediction Interval", format = "dp:2")
-  predictionTable$addColumnInfo(name = "upper", title = "Upper", type = "number",overtitle = "Proportion Prediction Interval", format = "dp:2")
+  predictionTable$addColumnInfo(name = "lower", title = gettext("Lower"), type = "number",overtitle = gettext("Proportion Prediction Interval"), format = "dp:2")
+  predictionTable$addColumnInfo(name = "upper", title = gettext("Upper"), type = "number",overtitle = gettext("Proportion Prediction Interval"), format = "dp:2")
 
   if(options$predictionTableNumber){
-    predictionTable$addColumnInfo(name = "number", title = "Number", type = "integer", format = "dp:2")
-    predictionTable$addColumnInfo(name = "lowerNumber", title = "Lower", type = "integer",overtitle = "Number Prediction Interval", format = "dp:2")
-    predictionTable$addColumnInfo(name = "upperNumber", title = "Upper", type = "integer",overtitle = "Number Prediction Interval", format = "dp:2")
-    if(options$binTable > 1) predictionTable$addColumnInfo(name = "totalN", title = "Sample Size", type= "string")
+    predictionTable$addColumnInfo(name = "number", title = gettext("Number"), type = "integer", format = "dp:2")
+    predictionTable$addColumnInfo(name = "lowerNumber", title = gettext("Lower"), type = "integer",overtitle = gettext("Number Prediction Interval"), format = "dp:2")
+    predictionTable$addColumnInfo(name = "upperNumber", title = gettext("Upper"), type = "integer",overtitle = gettext("Number Prediction Interval"), format = "dp:2")
+    if(options$binTable > 1) predictionTable$addColumnInfo(name = "totalN", title = gettext("Sample Size"), type= "string")
   }
   .mVarContVarContMultiBinomialPredictionTablesFill(jaspResults,options,predictionTable)
 

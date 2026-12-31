@@ -17,7 +17,7 @@
 # jaspPredictiveAnalytics (development version)
 
 ## Fixed
-* Make remaining form labels and the analysis title translatable.
+* Make remaining form and output labels, plot legends and report messages translatable; repair malformed report paragraphs.
 
 
 
