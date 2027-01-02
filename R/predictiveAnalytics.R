@@ -120,31 +120,31 @@ predictiveAnalyticsInternal <- function(jaspResults, dataset, options) {
   }
 
   if(is.null(jaspResults[["predanMainContainer"]][["predanDescriptivesContainer"]])){
-    predanDescriptivesContainer <- createJaspContainer("Descriptives", position = 1)
+    predanDescriptivesContainer <- createJaspContainer(gettext("Descriptives"), position = 1)
     jaspResults[["predanMainContainer"]][["predanDescriptivesContainer"]] <- predanDescriptivesContainer
   }
 
   if(is.null(jaspResults[["predanMainContainer"]][["predanDiagnosticsContainer"]])){
-    predanDiagnosticsContainer <- createJaspContainer("Diagnostics", position = 2)
+    predanDiagnosticsContainer <- createJaspContainer(gettext("Diagnostics"), position = 2)
     jaspResults[["predanMainContainer"]][["predanDiagnosticsContainer"]] <- predanDiagnosticsContainer
   }
 
   if(is.null(jaspResults[["predanMainContainer"]][["cvContainer"]])){
-    cvContainer <- createJaspContainer("Forecast Verification", position = 3)
+    cvContainer <- createJaspContainer(gettext("Forecast Verification"), position = 3)
     jaspResults[["predanMainContainer"]][["cvContainer"]] <- cvContainer
   }
 
   if(is.null(jaspResults[["predanMainContainer"]][["predanModelSelectionContainer"]])){
-    predanModelSelectionContainer <- createJaspContainer("Model Selection", position = 4)
+    predanModelSelectionContainer <- createJaspContainer(gettext("Model Selection"), position = 4)
     jaspResults[["predanMainContainer"]][["predanModelSelectionContainer"]] <- predanModelSelectionContainer
   }
 
   if (is.null(jaspResults[["predanMainContainer"]][["predanBMAContainer"]])){
-    predanBMAContainer <- createJaspContainer("Bayesian Model Averaging", position = 5)
+    predanBMAContainer <- createJaspContainer(gettext("Bayesian Model Averaging"), position = 5)
     jaspResults[["predanMainContainer"]][["predanBMAContainer"]] <- predanBMAContainer
   }
   if (is.null(jaspResults[["predanMainContainer"]][["predanFuturePredContainer"]])){
-    predanBMAContainer <- createJaspContainer("Future Prediction", position = 6)
+    predanBMAContainer <- createJaspContainer(gettext("Future Prediction"), position = 6)
     jaspResults[["predanMainContainer"]][["predanFuturePredContainer"]] <- predanBMAContainer
   }
 
@@ -389,7 +389,7 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
   }
 
   if(options$controlPlotZoomCheck && options$zoomPeriodEnd >0){
-    title <- "Basic Control Plot - Focused"
+    title <- gettext("Basic Control Plot - Focused")
     predanControlPlot <- createJaspPlot(title= title, height = 480, width = 720,dependencies = "controlPlotGrid")
 
     predanDescriptivesContainer[["predanControlPlotZoom"]] <- predanControlPlot
@@ -436,8 +436,8 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
     outBoundMax <- round(percOutControl,3)*100
 
     warningText <- ifelse(warningIndicator,
-                          paste0("Warning! The out-of-bounds percent threshold has been crossed. ",outBoundMax, "% of the data is out of bounds."),
-                          paste0("No warning. Only ",outBoundMax, "% of the data is out of control"))
+                          gettextf("Warning! The out-of-bounds percent threshold has been crossed. %s%% of the data is out of bounds.", outBoundMax),
+                          gettextf("No warning. Only %s%% of the data is out of control", outBoundMax))
 
 
     predanDescriptivesContainer[["controlPlotReport"]] <- createJaspReport(
@@ -496,7 +496,7 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
   p <- p + jaspGraphs::themeJaspRaw() + jaspGraphs::geom_rangeframe() +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1)) +
     ggplot2::scale_y_continuous(name = "Y",breaks = yBreaks,limits = range(yBreaks)) +
-    ggplot2::scale_x_continuous(name = "Time",breaks = xBreaks,limits = range(xBreaks))
+    ggplot2::scale_x_continuous(name = gettext("Time"),breaks = xBreaks,limits = range(xBreaks))
 
   if(options$controlPlotGrid)
     p <- p + ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid)
@@ -558,20 +558,20 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
 
   acfPlot <- p +
     ggplot2::geom_linerange(data = dat, ggplot2::aes(x = lag, ymin = 0, ymax = acf), size = 1) +
-    ggplot2::labs(x = "Lag", y = "ACF") +
+    ggplot2::labs(x = gettext("Lag"), y = "ACF") +
     ggplot2::geom_hline(yintercept = 0) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw()
   pacfPlot <- p +
     ggplot2::geom_linerange(data = dat, ggplot2::aes(x = lag, ymin = 0, ymax = pacf), size = 1) +
-    ggplot2::labs(x = "Lag", y = "Partial ACF") +
+    ggplot2::labs(x = gettext("Lag"), y = gettext("Partial ACF")) +
     ggplot2::geom_hline(yintercept = 0) +
     jaspGraphs::geom_rangeframe() +
     jaspGraphs::themeJaspRaw() + ggplot2::ylim(c(NA,1))
 
-  predanACFPlot <- createJaspPlot(title= "Autocorrelation Function", height = 340, width = 480)
+  predanACFPlot <- createJaspPlot(title= gettext("Autocorrelation Function"), height = 340, width = 480)
 
-  predanPACFPlot <- createJaspPlot(title= "Partial Autocorrelation Function", height = 340, width = 480,dependencies = "acfPartialCheck")
+  predanPACFPlot <- createJaspPlot(title= gettext("Partial Autocorrelation Function"), height = 340, width = 480,dependencies = "acfPartialCheck")
 
   predanACFPlot$plotObject <- acfPlot
   predanPACFPlot$plotObject <- pacfPlot
@@ -633,7 +633,7 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
       ggplot2::scale_color_manual(values = c("#868686FF", "#EFC000FF"))  +
       ggplot2::guides(color = "none") +
       ggplot2::scale_x_continuous(name = "Y",breaks = xticks) +
-      ggplot2::scale_y_continuous(name = "Count",breaks = base::pretty(c(0, h$counts))) +
+      ggplot2::scale_y_continuous(name = gettext("Count"),breaks = base::pretty(c(0, h$counts))) +
       ggplot2::scale_fill_manual(values=c("#4E84C4","#D16103"))
 
 
@@ -647,7 +647,7 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
 .predanDiagnosticTables <- function(jaspResults,dataset,options,ready){
   if(!ready) return()
 
-  diagnosticTables <- createJaspContainer(title = "Diagnostic Tables")
+  diagnosticTables <- createJaspContainer(title = gettext("Diagnostic Tables"))
 
   diagnosticTables$dependOn(c("summaryStatsTableCheck","outlierTableCheck"))
   predanResults <- jaspResults[["predanResults"]][["predanBounds"]]$object
@@ -668,12 +668,12 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
 
 .predanSummaryTable <- function(dataControl, options, diagnosticTables){
 
-  summaryTable <- createJaspTable("Control Summary Table")
+  summaryTable <- createJaspTable(gettext("Control Summary Table"))
 
 
   summaryTable$dependOn("summaryStatsTableCheck")
   summaryTable$transpose<- TRUE
-  summaryTable$addColumnInfo(name="variable",  title="Control Area", type="string")
+  summaryTable$addColumnInfo(name="variable",  title=gettext("Control Area"), type="string")
   #summaryTable$addColumnInfo(name="Level",     title="", type="string")
 
   summaryTable$addColumnInfo(name="mean",     title=gettext("Mean"), type="number")
@@ -725,7 +725,7 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
 
   for(i in 1:nrow(tableRes)){
     row <- list(
-      variable = tableRes$outBoundArea[i],
+      variable = .predanControlAreaLabel(tableRes$outBoundArea[i]),
       mean = tableRes[i,2],
       sd = tableRes[i,3],
       min = tableRes[i,4],
@@ -756,9 +756,9 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
       end <- nrow(dataControl)
 
     dataControl <- dataControl[start:end,]
-    title <- "Outlier Table - Focused"
+    title <- gettext("Outlier Table - Focused")
   } else
-    title <- "Outlier Table"
+    title <- gettext("Outlier Table")
 
   outlierTable <- createJaspTable(title = title)
 
@@ -768,18 +768,18 @@ quantInvVec <- function(distrMatrix,value) apply(distrMatrix, 1, quantInv,value)
     outlierTable$transpose <- TRUE
 
 
-  outlierTable$addColumnInfo(name= "time",      title = "Time",             type = "integer")
+  outlierTable$addColumnInfo(name= "time",      title = gettext("Time"),             type = "integer")
 
-  outlierTable$addColumnInfo(name="variable",   title = "Control area",           type = "string")
+  outlierTable$addColumnInfo(name="variable",   title = gettext("Control area"),           type = "string")
 
-  outlierTable$addColumnInfo(name= "value",     title = "Value",                  type = "number", format= "dp:2")
+  outlierTable$addColumnInfo(name= "value",     title = gettext("Value"),                  type = "number", format= "dp:2")
 
-  outlierTable$addColumnInfo(name= "deviation", title = "Deviation",   type = "integer", format= "dp:2")
+  outlierTable$addColumnInfo(name= "deviation", title = gettext("Deviation"),   type = "integer", format= "dp:2")
 
   for(i in dataControl$tt[dataControl$outBound]){
     row <- list(
       time = dataControl$tt[i],
-      variable = dataControl$outBoundArea[i],
+      variable = .predanControlAreaLabel(dataControl$outBoundArea[i]),
       value = dataControl$y[i],
       deviation = dataControl$distance[i])
 
@@ -917,7 +917,7 @@ lagit <- function(a,k) {
   }
 
   if(is.null(jaspResults[["predanMainContainer"]][["cvContainer"]][["cvPlanPlot"]]) && options$resampleCheckShowTrainingPlan){
-    cvPlot <- createJaspPlot(title = "Forecast Evaluation Plan" ,width = 720,height = 180*min(c(
+    cvPlot <- createJaspPlot(title = gettext("Forecast Evaluation Plan") ,width = 720,height = 180*min(c(
       length(jaspResults[["predanResults"]][["cvPlanState"]]$object), options$resamplePlanPlotMaxPlots)))
     cvPlot$dependOn(c(.modelDependencies(),
                       .forecastVeriDependencies(),
@@ -1051,10 +1051,11 @@ lagit <- function(a,k) {
 
 
   p <- ggplot2::ggplot(dataPlot,ggplot2::aes_string(t_var,"y",color="type",group = "1")) + ggplot2::geom_line() +
-    ggplot2::scale_color_manual(name = "Time period",values=c("#4E84C4","#D16103")) +
+    ggplot2::scale_color_manual(name = gettext("Time period"),values=c("#4E84C4","#D16103"),
+                                labels = .predanPlotTypeLabels) +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1)) +
     ggplot2::scale_y_continuous(name = "Y",breaks = yBreaks,limits = range(yBreaks)) +
-    ggplot2::scale_x_continuous(name = "Time",breaks = xBreaks,limits = range(xBreaks)) +
+    ggplot2::scale_x_continuous(name = gettext("Time"),breaks = xBreaks,limits = range(xBreaks)) +
     ggplot2::facet_wrap(facets  = "id",scales = "free",ncol = ncol) +jaspGraphs::geom_rangeframe() +
     ggplot2::theme(plot.margin = ggplot2::margin(t = 3, r = 12, b = 0, l = 1)) +
     ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid,
@@ -1299,7 +1300,7 @@ lagit <- function(a,k) {
 .predanMetricTable <- function(jaspResults,options,ready){
   if(!ready || is.null(jaspResults[["predanResults"]][["cvResultsState"]])) return()
 
-  metricSummaryTable <- createJaspTable("Forecast Evaluation Metric Table")
+  metricSummaryTable <- createJaspTable(gettext("Forecast Evaluation Metric Table"))
   metricSummaryTable$dependOn(c("checkPerformBma",
                                 "bmaTestPeriod",
                                 'fromR',
@@ -1392,7 +1393,7 @@ lagit <- function(a,k) {
 
     nRow <- ceiling(length(unique(pitValues$model))/2 )
     nCol <- ifelse(length(unique(pitValues$model)) ==1,1,2)
-    pitPlots <- createJaspPlot(title = "PIT binned density plot",dependencies = c("pitPlots"),width = 360*nCol,height = 360 *nRow )
+    pitPlots <- createJaspPlot(title = gettext("PIT binned density plot"),dependencies = c("pitPlots"),width = 360*nCol,height = 360 *nRow )
     p <- ggplot2::ggplot(
       data = pitValues,
       ggplot2::aes(x = pit_value)) +
@@ -1406,7 +1407,7 @@ lagit <- function(a,k) {
         facets = "model",
         ncol = nCol) +
       ggplot2::xlab("PIT") +
-      ggplot2::ylab("Density") +
+      ggplot2::ylab(gettext("Density")) +
       ggplot2::scale_x_continuous(breaks = xBreaks)
 
     p <- p + ggplot2::geom_hline(yintercept = 0.1,linetype = "dashed")
@@ -1451,7 +1452,7 @@ lagit <- function(a,k) {
     plotMods <- c(mods[which(modsFull %in% options$"modelsToPlot")],"Data")
     slices <- head(dimnames(cvRes[[1]]$realMatrix)[[2]],options$modelsToPlotSlices)
     plotHeight <- ifelse(length(slices) ==1, 240,180*length(slices))
-    cvResPlot <- createJaspPlot(title = "Prediction Plots",width = 720,height = plotHeight)
+    cvResPlot <- createJaspPlot(title = gettext("Prediction Plots"),width = 720,height = plotHeight)
     cvResPlot$dependOn(c("modelsToPlot","checkPerformBma","modelsToPlotSlices"))
 
 
@@ -1549,7 +1550,7 @@ lagit <- function(a,k) {
     #dataPlot <- dataPlot[dataPlot$slice %in% slicesInclude,]
 
     p <- ggplot2::ggplot(dataPlot,ggplot2::aes_string(t_var,"value",color = "type")) + ggplot2::geom_line() +
-      ggplot2::labs(color = "Type") +
+      ggplot2::labs(color = gettext("Type")) +
       ggplot2::coord_cartesian(ylim=c(plotLimit[[2]],
                                       plotLimit[[1]])) +
       ggplot2::facet_wrap(facets  = "slice",ncol = 1) +
@@ -1558,8 +1559,8 @@ lagit <- function(a,k) {
       ggplot2::theme(panel.grid = ggplot2::theme_bw()$panel.grid,
                      panel.background = ggplot2::element_rect(fill = "white"),
                      legend.position = "bottom",legend.title = ) +
-      jaspGraphs::scale_JASPcolor_discrete("viridis") +
-      ggplot2::ylab('Value') + ggplot2::xlab('Time') +
+      jaspGraphs::scale_JASPcolor_discrete("viridis", labels = .predanPlotTypeLabels) +
+      ggplot2::ylab(gettext('Value')) + ggplot2::xlab(gettext('Time')) +
       ggplot2::geom_hline(na.rm = TRUE,yintercept = upperLimit,linetype="dashed",color="darkred") +
       ggplot2::geom_hline(yintercept = lowerLimit,linetype="dashed",color="darkred")
 
@@ -1590,7 +1591,7 @@ lagit <- function(a,k) {
 
   #predBmaArray <-
   resList <- list()
-  startProgressbar(dim(realArray)[2],'Running BMA')
+  startProgressbar(dim(realArray)[2],gettext('Running BMA'))
   resList <- lapply(X = 1:dim(realArray)[2],FUN = function(i){
 
     iTest <- i + nSlice
@@ -1684,17 +1685,17 @@ lagit <- function(a,k) {
      options$"bmaWeightsTable"){
     bmaRes <- jaspResults[["predanResults"]][["bmaResState"]]$object
 
-    bmaWeightsTable <- createJaspTable(title = "BMA - Model Weights")
+    bmaWeightsTable <- createJaspTable(title = gettext("BMA - Model Weights"))
     bmaWeightsTable$dependOn(c("selectedModels","bmaWeightsTable","bmaWeightsTablePerSlice","modelsToPlot","checkPerformBma"))
     weightMatrix <- bmaRes$weightMatrix
-    bmaWeightsTable$addColumnInfo(name="model",  title="Model", type="string")
+    bmaWeightsTable$addColumnInfo(name="model",  title=gettext("Model"), type="string")
     if(options$"bmaWeightsTablePerSlice") {
       start <- ifelse(options$bmaTestPeriod == "bmaTestNextSlice",1,1)
       for (i in start:ncol(weightMatrix)) {
-        bmaWeightsTable$addColumnInfo(name=paste0("slice",i),  title=paste0("Slice ",i), type="number")
+        bmaWeightsTable$addColumnInfo(name=paste0("slice",i),  title=gettextf("Slice %i", i), type="number")
       }
     } else{
-      bmaWeightsTable$addColumnInfo(name="weights",  title= "Weights", type="number")
+      bmaWeightsTable$addColumnInfo(name="weights",  title= gettext("Weights"), type="number")
     }
 
     bmaWeightsTable[["model"]] <- rownames(weightMatrix)
@@ -1887,7 +1888,7 @@ lagit <- function(a,k) {
   if(is.null(jaspResults[["predanMainContainer"]][["predanFuturePredContainer"]][["futurePredPlot"]])
      && options$"checkFuturePredictionPlot"){
 
-    futurePredPlot <- createJaspPlot(title = "Future prediction plot", height = 480, width = 720,position = 2)
+    futurePredPlot <- createJaspPlot(title = gettext("Future prediction plot"), height = 480, width = 720,position = 2)
     futurePredPlot$dependOn(c(.modelDependencies(),
                               .boundDependencies(),
                               .futurePredictDependencies(),
@@ -1965,7 +1966,7 @@ lagit <- function(a,k) {
                      legend.position = "bottom") +
       ggplot2::scale_y_continuous(name = "Y",breaks = yBreaks#,limits = range(yBreaks)
                                   ) +
-      ggplot2::labs(color = "Type") +
+      ggplot2::labs(color = gettext("Type")) +
       ggplot2::geom_hline(na.rm = TRUE,yintercept = upperLimit,linetype="dashed",color="darkred") +
       ggplot2::geom_hline(yintercept = lowerLimit,linetype="dashed",color="darkred") +
       ggplot2::geom_vline(xintercept = max(dataOld[[t_var]]),linetype="dashed")
@@ -1980,7 +1981,7 @@ lagit <- function(a,k) {
     }
 
     p <- p + ggplot2::geom_ribbon(ggplot2::aes_string(ymin="lwr",ymax="upr"),alpha=0.5,color = NA, fill = "blue") +
-      ggplot2::scale_x_continuous(name = "Time",breaks = xBreaks,limits = range(xBreaks))
+      ggplot2::scale_x_continuous(name = gettext("Time"),breaks = xBreaks,limits = range(xBreaks))
 
     outOfBoundMin <- predictionsCombined[[t_var]][min(which(predictionsCombined$lwrProb > options$futurePredThreshold |
                                                               predictionsCombined$uprProb > options$futurePredThreshold))]
@@ -2038,3 +2039,26 @@ lagit <- function(a,k) {
 }
 
 
+
+
+# Translate display labels without changing the codes used for grouping or filtering.
+.predanControlAreaLabel <- function(x) {
+  switch(as.character(x),
+         Inside = gettext("Inside"),
+         Above = gettext("Above"),
+         Below = gettext("Below"),
+         All = gettext("All"),
+         x)
+}
+
+.predanPlotTypeLabels <- function(x) {
+  labels <- c(Analysis = gettext("Training"),
+              Assessment = gettext("Test"),
+              Data = gettext("Data"))
+  translated <- as.character(x)
+  names(translated) <- names(x)
+  index <- match(translated, names(labels))
+  known <- !is.na(index)
+  translated[known] <- unname(labels[index[known]])
+  return(translated)
+}

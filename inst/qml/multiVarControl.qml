@@ -22,7 +22,7 @@ Form
         Layout.columnSpan: 2
         label: qsTr("Only include previous")
         defaultValue: 10000
-        afterLabel: "data points"
+        afterLabel: qsTr("data points")
 
     }
 
@@ -133,7 +133,7 @@ Form
             checked: true
             enabled: predictionHorizon.value > 0
             CheckBox{name: "predictionTableNumber";label: qsTr("Show predicted number"); checked: true}
-            IntegerField{name: "binTable"; defaultValue: predictionHorizon.value/10; min:1;max: predictionHorizon.value; label: qsTr("Bin predictions every");afterLabel: "data points"}
+            IntegerField{name: "binTable"; defaultValue: predictionHorizon.value/10; min:1;max: predictionHorizon.value; label: qsTr("Bin predictions every");afterLabel: qsTr("data points")}
 
         }
     }

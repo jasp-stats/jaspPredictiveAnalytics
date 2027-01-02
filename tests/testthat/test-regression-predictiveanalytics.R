@@ -9,3 +9,19 @@ test_that("Forecast scores use the mean draws per observation and central interv
   expect_equal(scores[, "rmse"], rep(sqrt(4.5), 2))
   expect_equal(scores[, "coverage"], c(1, 0))
 })
+
+test_that("Display labels preserve unknown model identifiers and their order", {
+  identifiers <- c(first = "lmSpike1", second = "BMA", third = "custom-code")
+  original <- identifiers
+  expect_identical(jaspPredictiveAnalytics:::.predanPlotTypeLabels(identifiers), identifiers)
+  expect_identical(identifiers, original)
+  expect_identical(jaspPredictiveAnalytics:::.predanPlotTypeLabels(character()), character())
+  expect_identical(jaspPredictiveAnalytics:::.predanPlotTypeLabels(factor(c("lmSpike1", "BMA"))),
+                   c("lmSpike1", "BMA"))
+})
+
+test_that("Control-area display labels preserve unknown codes", {
+  expect_identical(jaspPredictiveAnalytics:::.predanControlAreaLabel("custom-code"), "custom-code")
+  unknown <- factor("custom-code")
+  expect_identical(jaspPredictiveAnalytics:::.predanControlAreaLabel(unknown), unknown)
+})

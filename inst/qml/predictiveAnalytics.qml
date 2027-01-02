@@ -72,8 +72,8 @@ Form
 				id: methodSelection
 				values:
 				[
-					{ label: "Data Based", value: "stdDevBound"},
-					{ label: "Manual Bounds", value: "manualBound"}
+					{ label: qsTr("Data Based"), value: "stdDevBound"},
+					{ label: qsTr("Manual Bounds"), value: "manualBound"}
 				]
 			}
 
@@ -92,7 +92,7 @@ Form
 						Group
 						{
 							columns: 2
-							DoubleField{name: "manualBoundMean";label: "Mean"; negativeValues: true}
+							DoubleField{name: "manualBoundMean";label: qsTr("Mean"); negativeValues: true}
 							DoubleField{name: "manualBoundErrorBound";label: "+/-"}
 						}
 
@@ -107,8 +107,8 @@ Form
 						Group
 						{
 							columns: 1
-							DoubleField{name: "manualUpperBound";label: "Upper bound"; negativeValues: true}
-							DoubleField{name: "manualLowerBound";label: "Lower bound"; negativeValues: true}
+							DoubleField{name: "manualUpperBound";label: qsTr("Upper bound"); negativeValues: true}
+							DoubleField{name: "manualLowerBound";label: qsTr("Lower bound"); negativeValues: true}
 						}
 
 					}
@@ -155,7 +155,7 @@ Form
 		}
 		Group
 		{
-			title: "Control Plots"
+			title: qsTr("Control Plots")
 
 			CheckBox
 			{
@@ -184,7 +184,7 @@ Form
 				RadioButtonGroup
 				{
 					name: "xAxisLimit"
-					title: "Y-Axis Limit:"
+					title: qsTr("Y-Axis Limit:")
 					radioButtonsOnSameRow: true
 					RadioButton { value: "allData";	label: qsTr("All data") }
 					RadioButton { value: "controlBounds";	label: qsTr("Control bounds") }
@@ -213,8 +213,8 @@ Form
 					name: "controlPlotReportingCheck"
 					enabled: preferencesModel.reportingMode
 					checked: false
-					label: "Reporting mode"
-					CIField{name: "controlPlotReportingPercent"; label: "Out-of-bound percent threshold";defaultValue:5}
+					label: qsTr("Reporting mode")
+					CIField{name: "controlPlotReportingPercent"; label: qsTr("Out-of-bound percent threshold");defaultValue:5}
 
 				}
 			}
@@ -237,13 +237,13 @@ Form
 			{
 				id: summaryStatsTableCheck
 				name: "summaryStatsTableCheck"
-				label: "Control summary table"
+				label: qsTr("Control summary table")
 			}
 			CheckBox
 			{
 				name: "outlierTableCheck"
-				label: "Outlier table"
-				CheckBox {name: "outlierTableTransposeCheck"; label: "Transpose table"}
+				label: qsTr("Outlier table")
+				CheckBox {name: "outlierTableTransposeCheck"; label: qsTr("Transpose table")}
 				CheckBox
 				{
 					name: "outlierTableFocusCheck"
@@ -282,7 +282,7 @@ Form
 			CheckBox
 			{
 				name: "acfPlotCheck"
-				label: "Autocorrelation function"
+				label: qsTr("Autocorrelation function")
 				IntegerField{name:"acfLagsMax"; label: qsTr("Lags"); defaultValue: 30}
 				CheckBox{name: "acfPartialCheck";label: qsTr("Partial autocorrelation function")}
 			}
@@ -295,9 +295,9 @@ Form
 	{
 		title: qsTr("Feature Engineering")
 
-		IntegerField{name: "featEngLags";id: featEngLags; label: "Nr. of lags"; defaultValue: 0; min: 0; max: (resampleInitialTraining.value - 1)}
+		IntegerField{name: "featEngLags";id: featEngLags; label: qsTr("Nr. of lags"); defaultValue: 0; min: 0; max: (resampleInitialTraining.value - 1)}
 
-		CheckBox{name: "featEngAutoTimeBased"; id: featEngAutoTimeBased; label: "Automatic time-based features"}
+		CheckBox{name: "featEngAutoTimeBased"; id: featEngAutoTimeBased; label: qsTr("Automatic time-based features")}
 
 
 
@@ -363,7 +363,7 @@ Form
 				name: "resampleCheckShowTrainingPlan"
 				label: qsTr("Show evaluation plan")
 				CheckBox{ name: "resamplePlanPlotEqualDistance"; label: qsTr("Spread points equally"); checked: true}
-				IntegerField{name: "resamplePlanPlotMaxPlots"; label: "Max slices shown:"; defaultValue: maxSlices.value ; max: maxSlices.value ;min:1}
+				IntegerField{name: "resamplePlanPlotMaxPlots"; label: qsTr("Max slices shown:"); defaultValue: maxSlices.value ; max: maxSlices.value ;min:1}
 			}
 		}
 		}
@@ -547,7 +547,7 @@ Form
 				}
 			}
 			//CheckBox{name: "modelsToPlotCredibleInterval"; label: qsTr("Show credible interval")}
-			IntegerField{name: "modelsToPlotSlices"; label: "Max slices shown:"; defaultValue: maxSlices.value ; max: maxSlices.value ;min:1}
+			IntegerField{name: "modelsToPlotSlices"; label: qsTr("Max slices shown:"); defaultValue: maxSlices.value ; max: maxSlices.value ;min:1}
 
 		}
 	}
@@ -559,7 +559,7 @@ Form
 		CheckBox
 		{
 			name: "checkPerformBma"
-			label: "Perform eBMA"
+			label: qsTr("Perform eBMA")
 			enabled: selectedModels.count > 0
 			id: doBMA
 			//checked: true
@@ -575,7 +575,7 @@ Form
 			{
 				name: "bmaTestPeriod"
 				visible: false
-				title: "Evaluation Method"
+				title: qsTr("Evaluation Method")
 				RadioButton{ value: "bmaTestNextSlice"; label: qsTr("Next test slice"); checked: true}
 				RadioButton
 				{
@@ -724,7 +724,7 @@ Form
 		CheckBox
 		{
 			name: "checkFuturePredictionPlot"
-			label: "Future prediction plot"
+			label: qsTr("Future prediction plot")
 			checked: periodicalPrediction.checked || trainingIndicator.checked
 			enabled: periodicalPrediction.checked || trainingIndicator.checked
 			CheckBox
@@ -739,10 +739,10 @@ Form
 		CheckBox
 		{
 			name: "futurePredReportingCheck"
-			label: "Reporting mode"
+			label: qsTr("Reporting mode")
 			checked: false
 			enabled: preferencesModel.reportingMode && (periodicalPrediction.checked || trainingIndicator.checked)
-			CIField{name: "futurePredThreshold"; label: "Out-of-bound probability threshold"}
+			CIField{name: "futurePredThreshold"; label: qsTr("Out-of-bound probability threshold")}
 
 		}
 

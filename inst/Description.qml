@@ -12,7 +12,7 @@ Description
 	
 	Analysis
 	{
-	    title: "Predictive Analytics"
+	    title: qsTr("Predictive Analytics")
 	    func: "predictiveAnalytics"
 		qml: 'predictiveAnalytics.qml'
 	}
